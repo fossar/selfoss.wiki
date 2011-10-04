@@ -1,0 +1,3 @@
+Welcome to the selfoss wiki!
+
+See [[Configuration]] for configuration parameters.
