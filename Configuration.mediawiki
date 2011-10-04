@@ -21,7 +21,7 @@
 |logger_level
 |set logging level; the log file will be found on /data/logs/default.log
 following logging levels are available: DEBUG, INFO, NOTICE, WARNING, ERROR, NONE
-use this for troubleshooting on updating feeds (but be aware that the log file can become very large!!)
+use this for troubleshooting on updating feeds (but be aware that the log file can become very large)
 |-
 |items_perpage
 |amount of entries per page on your stream
