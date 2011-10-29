@@ -3,6 +3,12 @@
 !Parameter
 !Functionality
 |-
+|db_type
+|database type (sqlite or mysql)
+|-
+|db_file
+|sqlite databasefile
+|-
 |db_host
 |database hostname
 |-
