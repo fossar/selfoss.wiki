@@ -8,7 +8,7 @@ an example nginx configuration (thanks Mic92). See also https://gist.github.com/
        server unix:/var/run/php-fpm.sock;                                                                                                             
     }  
                                 
-    # rss.higgsboson.tk                                                                                                                               
+                                                                                                                          
     server {                                                                                                                            
         listen [::]:80;                   
         listen [::]:443 ssl;                                                                                                                         
