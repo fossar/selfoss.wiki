@@ -1,5 +1,3 @@
-Welcome to the selfoss wiki!
-
 Checkout the selfoss webpage for further information: http://selfoss.aditu.de
 
 =nginx configuration=
