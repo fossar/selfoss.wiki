@@ -33,4 +33,4 @@ The last thing left to do is to set up a cron job that causes your Raspberry Pi 
 /usr/bin/curl -s -S http://127.0.0.1/selfoss/update
 </pre>
 
-Now direct your web browser to http://127.0.0.1/selfoss/ and enjoy!
+Now direct your web browser to http://YOUR_RASPBERRY/selfoss/ and enjoy!
