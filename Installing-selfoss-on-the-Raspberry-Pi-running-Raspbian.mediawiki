@@ -32,5 +32,6 @@ The last thing left to do is to set up a cron job that causes your Raspberry Pi 
 #!/bin/sh
 /usr/bin/curl -s -S http://127.0.0.1/selfoss/update
 </pre>
+And make it executable: <code>sudo chmod +x /etc/cron.hourly/selfoss</code>
 
 Now direct your web browser to http://YOUR_RASPBERRY/selfoss/ and enjoy!
