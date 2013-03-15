@@ -23,7 +23,7 @@ at the top of the file, add those two modules to the list:
             "mod_fastcgi"
     )
 
-to the end [[Lighttpd-configuration]]:
+To the end, some rewrite rules (also see [here](Lighttpd-configuration/)):
 
     url.rewrite-once += (
      "^/favicon.ico$" => "/public/favicon.ico",
