@@ -3,4 +3,5 @@ Checkout the selfoss webpage for further information: http://selfoss.aditu.de
 * Visit our support forum on [http://selfoss.aditu.de/forum] for further questions
 * [[Installing selfoss on the Raspberry Pi running Raspbian]] (applies to Debian/Ubuntu/Mint systems on other hardware as well)
 * [[nginx configuration]] (Apache replacement)
+* [[lighttpd configuration]] (Apache replacement)
 * [http://selfoss.aditu.de/forum/index.php?id=2 FAQ and Troubleshooting]
