@@ -30,7 +30,7 @@ One little change is necessary in </code>/var/www/selfoss/.htacces</code>: Remov
 The last thing left to do is to set up a cron job that causes your Raspberry Pi to update the RSS feeds every hour. Simply create the file <code>/etc/cron.hourly/selfoss</code> with the following contents:
 <pre>
 #!/bin/sh
-/usr/bin/curl -s -S http://127.0.0.1/selfoss/update
+/usr/bin/curl -s -S http://127.0.0.1/selfoss/update >/dev/null
 </pre>
 And make it executable: <code>sudo chmod +x /etc/cron.hourly/selfoss</code>
 
