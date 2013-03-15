@@ -1,0 +1,36 @@
+=Installing selfoss on the Raspberry Pi running Raspbian=
+''As Raspbian is an ARM port of Debian Wheezy, these hints may also help others trying to install selfoss on a Debian-based Linux system such as Mint or Ubuntu.''
+
+First unpack the ZIP file in /var/www/selfoss, and make some directories writable for the web server:
+<pre>
+sudo mkdir /var/www/selfoss
+sudo chown $USER /var/www/selfoss
+cd /var/www/selfoss
+unzip ~/Download/selfoss-2.2.zip
+sudo chgrp www data/cache data/favicons data/logs data/thumbnails data/sqlite public
+chmod g+w data/cache data/favicons data/logs data/thumbnails data/sqlite public
+</pre>
+
+In this HowTo, I use the default database (sqlite3) and the recommended web server, Apache. My Apache configuration lacked mod_headers, so I enabled this module by entering the following on the command line:
+<code>sudo a2enmod headers</code>
+
+Next, tell Apache that it is safe to process the Apache configuration directives that come with selfoss (in my case, they were unpacked to </code>/var/www/selfoss/.htaccess</code>). To do this, you can create the text file <code>/etc/apache2/conf.d/selfoss.conf</code> with the following contents:
+<pre>
+<Directory /var/www/selfoss>
+    AllowOverride All
+</Directory>
+</pre>
+
+Now it is time to re-start Apache in order to activate and check the new configuration:
+<code>sudo service apache2 restart</code>
+
+One little change is necessary in </code>/var/www/selfoss/.htacces</code>: Remove the hash character (#) from this line:
+<code>#RewriteBase /selfoss</code>
+
+The last thing left to do is to set up a cron job that causes your Raspberry Pi to update the RSS feeds every hour. Simply create the file <code>/etc/cron.hourly/selfoss</code> with the following contents:
+<pre>
+#!/bin/sh
+/usr/bin/curl -s -S http://127.0.0.1/selfoss/update
+</pre>
+
+Now direct your web browser to http://127.0.0.1/selfoss/ and enjoy!
