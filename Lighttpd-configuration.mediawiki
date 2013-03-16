@@ -11,7 +11,6 @@
  "^/selfoss/(.*)" => "/selfoss/index.php?$1"
  )
 
-
 This is in the case that you have selfoss installed in a subdirectory named selfoss, like http://yourdomain/selfoss/
 
 If you have installed selfoss at the root folder of your web serveur, then you just need to remove selfoss references from the rules above. 
