@@ -13,4 +13,22 @@
 
 This is in the case that you have selfoss installed in a subdirectory named selfoss, like http://yourdomain/selfoss/
 
-If you have installed selfoss at the root folder of your web serveur, then you just need to remove selfoss references from the rules above. 
+If you have installed selfoss at the root folder of your web serveur, then you just need to remove selfoss references from the rules above.
+
+== Optional: Compression settings ==
+
+It is possible to set up automatic compression for the javascript as
+
+  server.modules += ( "mod_compress" )
+  compress.cache-dir         = "/var/www/cache/compress/"
+  compress.filetype          = ("text/plain", "text/html", "text/javascript")
+
+The compression of the feed pages themselves can be arranged by php by adding
+
+  zlib.output_compression = On
+
+to php.ini (check, where is it on your system), or by
+
+  php_flag zlib.output_compression On
+
+in .htaccess file, which is still consulted by php even though it is running under lighttpd
