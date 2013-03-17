@@ -15,6 +15,16 @@ This is in the case that you have selfoss installed in a subdirectory named self
 
 If you have installed selfoss at the root folder of your web serveur, then you just need to remove selfoss references from the rules above.
 
+Note (alternative setup): probably a more terse and a bit more secure (restrictive) setup is
+
+  url.rewrite-once = (
+    "^/selfoss/favicon.ico$" => "/selfoss/public/favicon.ico",
+    "^/selfoss/favicons/(.*)$" => "/selfoss/data/favicons/$1",
+    "^/selfoss/thumbnails/(.*)$" => "/selfoss/data/thumbnails/$1",
+    "^/selfoss/(.*\.(js|ico|gif|jpg|png|css|asc|txt|eot|woff|ttf|svg))$" => "/selfoss/public/$1",
+    "^/selfoss/(.*?)(\?.+)?" => "/index.php/$1$2",
+  )
+
 == Optional: Compression settings ==
 
 It is possible to set up automatic compression for the javascript as
