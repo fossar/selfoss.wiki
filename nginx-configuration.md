@@ -1,4 +1,8 @@
-an example nginx configuration (thanks Mic92). See also https://gist.github.com/4091461
+an example nginx configuration (thanks Mic92). See also this [gist](https://gist.github.com/4091461).
+
+Please make sure all directories/files in public/ as well as data/favicons are readable to your web server.
+
+If it still doesn't work look into your log files at `/var/log/nginx/rss.error.log`.
 
 ``` nginx
     upstream backend {
