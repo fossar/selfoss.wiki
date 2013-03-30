@@ -18,7 +18,8 @@ an example nginx configuration (thanks Mic92). See also https://gist.github.com/
         location ~ ^/favicons/.*$ {
             try_files $uri /data/$uri;
         }
-        location ~* ^/(data|config\.ini|\.ht) {
+        
+        location ~* ^/(data\/logs|data\/sqlite|config\.ini|\.ht) {
             deny all;
         }
         location / {
