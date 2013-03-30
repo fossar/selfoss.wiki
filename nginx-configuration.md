@@ -1,6 +1,3 @@
-nginx configuration
--------------------
-
 an example nginx configuration (thanks Mic92). See also https://gist.github.com/4091461
 
 ``` nginx
