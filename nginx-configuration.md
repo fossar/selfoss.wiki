@@ -1,7 +1,9 @@
-=nginx configuration=
+nginx configuration
+-------------------
 
 an example nginx configuration (thanks Mic92). See also https://gist.github.com/4091461
 
+``` nginx
     upstream backend {
        server unix:/var/run/php-fpm.sock;
     }
@@ -33,3 +35,4 @@ an example nginx configuration (thanks Mic92). See also https://gist.github.com/
           include fastcgi_params;
         }
     }
+```
