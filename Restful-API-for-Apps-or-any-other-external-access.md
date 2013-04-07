@@ -443,7 +443,7 @@ Every entry has following parameters:
 # Tags: Set color of tag
 
 ``` 
-GET http://yourselfossurl.com/tags/color
+POST http://yourselfossurl.com/tags/color
 ``` 
 
 **Parameter**
