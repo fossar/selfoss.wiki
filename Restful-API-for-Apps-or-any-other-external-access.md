@@ -25,34 +25,31 @@ If any error occures an HTTP 400 Bad Request Response will returned. The body co
 
 When you are using a login protected page, you have to add the parameter ``username`` and ``password`` in every request (as GET or POST parameter). The logical consequence is that you have to use **https**.
 
-## Login
-
 For an initial login functionality in your app you can validate a username password combination:
 
 ``` 
 GET http://yourselfossurl.com/login
 ``` 
 
-### Parameter
+**Parameter**
 * ``username`` the username which should be validated
 * ``password`` the password which should be validated
 
-### Response
+**Response**
 ``` 
 {"success":true}
 ``` 
 * ``success`` true = correct login, false = wrong login data
 
+***
 
-# Items/Articles
-
-## List items
+# Items/Articles: List items
 
 ``` 
 GET http://yourselfossurl.com/items
 ``` 
 
-### Parameter
+**Parameter**
 * ``type`` _optional_ set nothing for getting the newest entries, "unread" for getting only unread items and "starred" for getting only marked items.
 * ``search`` _optional_ shows only items with given search in title, content or sources title
 * ``tag`` _optional_ shows only items of sources with the given tag
@@ -60,7 +57,7 @@ GET http://yourselfossurl.com/items
 * ``offset`` _optional_ start listing with given n-th item (for pagination)
 * ``items`` _optional_ amount of items which should be returned (for pagination), maximum 200 items per request
 
-### Response
+**Response**
 
 Returns a list/array of all items which was found.
 
@@ -98,82 +95,94 @@ Every item has following parameters:
 * ``sourcetitle`` the title of the source (which was entered by the user)
 * ``tags`` all tags of the source of this article
 
-## Mark item as read
+***
+
+# Items/Articles: Mark item as read
 
 ``` 
 POST http://yourselfossurl.com/mark/@item
 ``` 
 
-### Parameter
+**Parameter**
 * ``item`` the id of the item/article
 
-### Response
+**Response**
 
 ``` 
 {"success":true}
 ``` 
 
-## Mark item as unread
+***
+
+# Items/Articles: Mark item as unread
 
 ``` 
 POST http://yourselfossurl.com/unmark/@item
 ``` 
 
-### Parameter
+**Parameter**
 * ``item`` the id of the item/article
 
-### Response
+**Response**
 
 ``` 
 {"success":true}
 ``` 
 
-## Mark a list of items as read
+***
+
+# Items/Articles: Mark a list of items as read
 
 ``` 
 POST http://yourselfossurl.com/mark/
 ``` 
 
-### Parameter
+**Parameter**
 * ``ids[]`` a list of all ids for marking as read. e.g. ids%5B%5D=74&ids%5B%5D=16&ids%5B%5D=17&ids%5B%5D=18&ids%5B%5D=19&ids%5B%5D=20&...
 
-### Response
+**Response**
 
 ``` 
 {"success":true}
 ``` 
 
-## Mark item as starred
+***
+
+# Items/Articles: Mark item as starred
 
 ``` 
 POST http://yourselfossurl.com/starr/@item
 ``` 
 
-### Parameter
+**Parameter**
 * ``item`` the id of the item/article
 
-### Response
+**Response**
 
 ``` 
 {"success":true}
 ``` 
 
-## Mark item as not starred
+***
+
+# Items/Articles: Mark item as not starred
 
 ``` 
 POST http://yourselfossurl.com/unstarr/@item
 ``` 
 
-### Parameter
+**Parameter**
 * ``item`` the id of the item/article
 
-### Response
+**Response**
 
 ``` 
 {"success":true}
 ``` 
 
-## Statistics
+***
+
+# Items/Articles: Statistics
 
 Returns basic statistic: number of unread items, number of all items, number of starred items.
 
@@ -181,18 +190,18 @@ Returns basic statistic: number of unread items, number of all items, number of 
 GET http://yourselfossurl.com/stats
 ``` 
 
-### Parameter
+**Parameter**
 none
 
-### Response
+**Response**
 
 ``` 
 {"all":"113","unread":"62","starred":"1"}
 ``` 
 
-# Sources
+***
 
-## List sources
+# Sources: List sources
 
 Returns a list/array of all sources which was found ordered by title.
 
@@ -200,10 +209,10 @@ Returns a list/array of all sources which was found ordered by title.
 GET http://yourselfossurl.com/sources/list
 ``` 
 
-### Parameter
+**Parameter**
 none
 
-### Response
+**Response**
 
 ``` 
 [{
@@ -238,23 +247,23 @@ Every item has following parameters:
 * ``error`` the error message of the last fetch (empty if no error occured)
 * ``icon`` the filename of the favicon if one was found
 
+***
 
-## Update/Add source
+# Sources: Add or update source
 
 ``` 
 POST http://yourselfossurl.com/source/@id
 POST http://yourselfossurl.com/source
 ``` 
 
-### Parameter
+**Parameter**
 * ``id`` the id of a source if you update a given source. Use the second line for adding a new source.
 * ``title`` a title for the source
 * ``spout`` the spout type for this source. You can get all available spout type by using the json API
 * ``tags`` tags for this source
 * ``parameters of the spout`` depending on the chosen spout additional parameters are necessary or possible
 
-
-### Response
+**Response**
 
 ``` 
 {"success":true,"id":"8"}
@@ -262,24 +271,26 @@ POST http://yourselfossurl.com/source
 
 * ``id`` the selfoss identifier for the (new generated or existing) source.
 
+***
 
-## Delete source
+# Sources: Delete source
 
 ``` 
 DELETE http://yourselfossurl.com/source/@id
 ``` 
 
-### Parameter
+**Parameter**
 * ``id`` the id of a source
 
-### Response
+**Response**
 
 ``` 
 {"success":true}
 ``` 
 
+***
 
-## Get available spouts
+# Sources: Get available spouts
 
 Returns all available spouts (types of sources). Every spout has it own parameters.
 
@@ -287,10 +298,10 @@ Returns all available spouts (types of sources). Every spout has it own paramete
 GET http://yourselfossurl.com/sources/spouts
 ``` 
 
-### Parameter
+**Parameter**
 none
 
-### Response
+**Response**
 
 ``` 
 {
@@ -333,17 +344,18 @@ Every entry has following parameters:
 * ``description`` additional description (e.g. for tooltipp)
 * ``params`` a list of all parameters with: the parameter title, the type (text, or checkbox or selection), default value, whether its required and a hint for the validation
 
+***
 
-## Get unread items per source
+# Sources: Get unread items per source
 
 ``` 
 GET http://yourselfossurl.com/sources/stats
 ``` 
 
-### Parameter
+**Parameter**
 none
 
-### Response
+**Response**
 
 ``` 
 [
@@ -359,19 +371,18 @@ Every entry has following parameters:
 * ``title`` the title of the source
 * ``unread`` the number of unread items of this source
 
+***
 
-# Tags
-
-## list all tags (with unread items)
+# Tags: List all tags
 
 ``` 
 GET http://yourselfossurl.com/tags
 ``` 
 
-### Parameter
+**Parameter**
 none
 
-### Response
+**Response**
 
 ``` 
 [
@@ -386,18 +397,19 @@ Every entry has following parameters:
 * ``color`` the color of this tag
 * ``unread`` the number of unread items of this tag
 
+***
 
-## set color of tag
+# Tags: Set color of tag
 
 ``` 
-GET http://yourselfossurl.com/tags
+GET http://yourselfossurl.com/tags/color
 ``` 
 
-### Parameter
+**Parameter**
 * ``tag`` the tag
 * ``color`` the new color of this tag
 
-### Response
+**Response**
 
 ``` 
 {"success":true}
