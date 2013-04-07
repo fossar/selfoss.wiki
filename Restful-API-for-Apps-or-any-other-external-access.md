@@ -220,6 +220,7 @@ GET http://yourselfossurl.com/stats
 ``` 
 
 **Parameter**
+
 none
 
 **Response**
@@ -240,6 +241,7 @@ GET http://yourselfossurl.com/sources/list
 ``` 
 
 **Parameter**
+
 none
 
 **Response**
@@ -332,6 +334,7 @@ GET http://yourselfossurl.com/sources/spouts
 ``` 
 
 **Parameter**
+
 none
 
 **Response**
@@ -387,6 +390,7 @@ GET http://yourselfossurl.com/sources/stats
 ``` 
 
 **Parameter**
+
 none
 
 **Response**
@@ -415,6 +419,7 @@ GET http://yourselfossurl.com/tags
 ``` 
 
 **Parameter**
+
 none
 
 **Response**
