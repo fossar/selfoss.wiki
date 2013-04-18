@@ -9,23 +9,20 @@ Here we collect feature patches that haven't (yet?) been included in Selfoss, bu
 ### 'Share on' entry for StatusNet ([#213](https://github.com/SSilence/selfoss/pull/213))
 Adds a configurable 'Share on' icon for StatusNet, supports identi.ca and other StatusNet instances.
 
-Patch for Selfoss 2.5  
-[Patch for GitHub master](https://github.com/jbfavre/selfoss/compare/SSilence:master...share_on_statusnet.patch)
+[Patch for Selfoss 2.6 and GitHub master](https://github.com/jbfavre/selfoss/compare/SSilence:master...share_on_statusnet.patch)
 
 Maintained by Jean Baptiste Favre at [jbfavre:share_on_statusnet](https://github.com/jbfavre/selfoss/tree/share_on_statusnet)
 
 ### Sorting unread items by oldest ([#151](https://github.com/SSilence/selfoss/pull/151))
 Adds a config option 'reverse_unread_order', which allows sorting of unread items from oldest to newest.
 
-[Patch for Selfoss 2.5](https://github.com/seanrand/selfoss/commit/a7c145885115f59e1a27a2db898b2a07911d951a.patch)  
-[Patch for GitHub master](https://github.com/seanrand/selfoss/compare/SSilence:master...reverse_unread_order.patch)
+[Patch for Selfoss 2.6 and GitHub master](https://github.com/seanrand/selfoss/compare/SSilence:master...reverse_unread_order.patch)
 
 Maintained by Sean Rand at [seanrand:reverse_unread_order](https://github.com/seanrand/selfoss/tree/reverse_unread_order)
 
 ### Google Reader-style scrolling ([#160](https://github.com/SSilence/selfoss/pull/160))
 Adds a config option 'top_align_on_move', which aligns the currently selected news item at the top of the screen when navigating with the keyboard short-cuts.
 
-[Patch for Selfoss 2.5](https://github.com/seanrand/selfoss/commit/8e07def9221bbc9b682624891684d3201a21c7d8.patch)  
-[Patch for GitHub master](https://github.com/seanrand/selfoss/compare/SSilence:master...scroll_mode_option.patch)
+[Patch for Selfoss 2.6 and GitHub master](https://github.com/seanrand/selfoss/compare/SSilence:master...scroll_mode_option.patch)
 
 Maintained by Sean Rand at [seanrand:scroll_mode_option](https://github.com/seanrand/selfoss/tree/scroll_mode_option)
