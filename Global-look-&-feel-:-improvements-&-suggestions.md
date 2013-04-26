@@ -41,7 +41,7 @@ _(Coloring removed from the code snippet)_
 ### Tags & sources left panel : waste of space
 
 Could we have smaller div & fonts for upper links / tags / sources lists ?
-![left panel downsizing](http://imageshack.us/photo/my-images/62/screenshot4nt.png/)
+![left panel downsizing](http://img62.imageshack.us/img62/7302/screenshot4nt.png)
 
 _(Coloring removed from the code snippet)_
 `#nav-sources li
