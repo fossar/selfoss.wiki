@@ -4,6 +4,7 @@ Please, find below some ideas to improve the look & feel of Selfoss :
 ### Logo
 Selfoss mobile has a good looking logo that is not used in the computer version.
 Here's what could be done :
+
 ![Logo](https://imageshack.us/a/img202/3818/screenshot2rb.png)
 
 `#nav-logo
