@@ -1,7 +1,7 @@
 Please, find below some ideas to improve the look & feel of Selfoss :
 
 # Computer Version
-### Logo
+### Logo : need of the good looking one
 Selfoss mobile has a good looking logo that is not used in the computer version.
 Here's what could be done :
 
@@ -16,7 +16,7 @@ width:96px;
 height:40px;
 background-size:96px 40px;}
 `
-### Waste of space
+### Articles list : waste of space
 Globally, I believe almost all font-size should/can be diminished of at least 0.1em. I have done so on mine, it looks much better.
 
 Article in list are way to big in font & div height : reducing font & padding+margin 
@@ -36,6 +36,41 @@ _(Coloring removed from the code snippet)_
 	font-weight:normal;
 	font-size:0.8em;
 	border:1px solid rgba(255, 255, 255, 0);
+}`
+
+### Tags & sources left panel : waste of space
+
+Could we have smaller div & fonts for upper links / tags / sources lists ?
+![left panel downsizing](http://imageshack.us/photo/my-images/62/screenshot4nt.png/)
+
+_(Coloring removed from the code snippet)_
+`#nav-sources li
+{
+	position:relative;
+	cursor:pointer;
+	padding-left:25px;
+	padding-right:30px;
+	font-weight:lighter;
+	font-size:0.7em;
+	white-space:nowrap;
+	overflow:hidden;
+	text-overflow:ellipsis;
+	-o-text-overflow:ellipsis;
+}`
+
+`#nav-tags li
+{
+	position:relative;
+	cursor:pointer;
+	padding:2px;
+	padding-left:25px;
+	padding-right:30px;
+	font-weight:lighter;
+	font-size:0.7em;
+	white-space:nowrap;
+	overflow:hidden;
+	text-overflow:ellipsis;
+	-o-text-overflow:ellipsis;
 }`
 
 # Tablet Version
