@@ -21,6 +21,21 @@ Article in list are way to big in font & div height : reducing font & padding+ma
 
 ![Downsizing article list](http://img194.imageshack.us/img194/7016/screenshot3mmp.png)
 
+_(Coloring removed from the code snippet)_
+`.entry,.source
+{
+	margin:1px 50px 1px 5px;
+	padding:4px;
+	-moz-border-radius:4px;
+	-webkit-border-radius:4px;
+	-khtml-border-radius:4px;
+	border-radius:2px;
+	position:relative;
+	font-weight:normal;
+	font-size:0.8em;
+	border:1px solid rgba(255, 255, 255, 0);
+}`
+
 # Tablet Version
 
 # Smartphone version
