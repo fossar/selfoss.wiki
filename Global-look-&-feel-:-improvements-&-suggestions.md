@@ -14,7 +14,8 @@ top:8px;
 background:url(images/nav-mobile-logo.png) no-repeat;
 width:96px;
 height:40px;
-background-size:96px 40px;}`
+background-size:96px 40px;}
+`
 
 # Tablet Version
 
