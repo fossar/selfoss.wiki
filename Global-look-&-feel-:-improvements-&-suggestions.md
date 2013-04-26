@@ -16,6 +16,10 @@ width:96px;
 height:40px;
 background-size:96px 40px;}
 `
+### Waste of space
+Article in list are way to big in font & div height : reducing font & padding+margin 
+
+![Downsizing article list](http://img194.imageshack.us/img194/7016/screenshot3mmp.png)
 
 # Tablet Version
 
