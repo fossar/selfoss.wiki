@@ -41,6 +41,7 @@ _(Coloring removed from the code snippet)_
 ### Tags & sources left panel : waste of space
 
 Could we have smaller div & fonts for upper links / tags / sources lists ?
+
 ![left panel downsizing](http://img62.imageshack.us/img62/7302/screenshot4nt.png)
 
 _(Coloring removed from the code snippet)_
@@ -72,6 +73,9 @@ _(Coloring removed from the code snippet)_
 	text-overflow:ellipsis;
 	-o-text-overflow:ellipsis;
 }`
+
+### Colors :
+I believe the color theme could be much improved to match a bit more some good looking sites such as feedly, or even more Google Currents Android App. (not talking of space use, only color & sizing)
 
 # Tablet Version
 
