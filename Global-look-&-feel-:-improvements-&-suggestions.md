@@ -17,6 +17,8 @@ height:40px;
 background-size:96px 40px;}
 `
 ### Waste of space
+Globally, I believe almost all font-size should/can be diminished of at least 0.1em. I have done so on mine, it looks much better.
+
 Article in list are way to big in font & div height : reducing font & padding+margin 
 
 ![Downsizing article list](http://img194.imageshack.us/img194/7016/screenshot3mmp.png)
