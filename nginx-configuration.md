@@ -40,8 +40,8 @@ If it still doesn't work look into your log files at `/var/log/nginx/rss.error.l
 
 As an alternative which denys more stuff by default, I used the following location block.  selfoss is installed at /usr/share/webapps/selfoss
 
-```
-        location /selfoss {
+``` nginx
+location /selfoss {
             root /usr/share/webapps;
 	    location ~ \.php$ {
 		fastcgi_pass    unix:/var/run/php-fpm/php-fpm.sock;
@@ -57,5 +57,5 @@ As an alternative which denys more stuff by default, I used the following locati
             location ~ ^/selfoss/(.+)$ {
 		try_files /selfoss/public/$1 /selfoss/index.php$is_args$args;
             }
-        }
+}
 ```
