@@ -77,6 +77,26 @@ _(Coloring removed from the code snippet)_
 ### Colors :
 I believe the color theme could be much improved to match a bit more some good looking sites such as feedly, or even more Google Currents Android App. (not talking of space use, only color & sizing)
 
+### Typesetting : justification
+I believe that justified text is better looking and easier to read if the columns are large enough (or the font size small enough, as suggested above).
+
+`.entry-content {
+    display:none;
+    -moz-column-count: 3;
+    -moz-column-gap: 2em;
+    -moz-column-rule: 1px solid rgba(204, 204, 204, 0.4);
+    -webkit-column-count: 3;
+    -webkit-column-gap: 2em;
+    -webkit-column-rule: 1px solid rgba(204, 204, 204, 0.4);
+    column-count: 3;
+    column-gap: 2em;
+    column-rule: 1px solid rgba(204, 204, 204, 0.4);
+    font-size:0.95em;
+    margin-top:20px;
+    line-height: 1.7em;
+    text-align: justify;
+}`
+
 # Tablet Version
 
 # Smartphone version
