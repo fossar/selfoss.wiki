@@ -7,15 +7,17 @@ Here's what could be done :
 
 ![Logo](https://imageshack.us/a/img202/3818/screenshot2rb.png)
 
-`#nav-logo{
-position:absolute;
-left:40px;
-top:8px;
-background:url(images/nav-mobile-logo.png) no-repeat;
-width:96px;
-height:40px;
-background-size:96px 40px;}
-`
+```css
+#nav-logo{
+    position:absolute;
+    left:40px;
+    top:8px;
+    background:url(images/nav-mobile-logo.png) no-repeat;
+    width:96px;
+    height:40px;
+    background-size:96px 40px;
+}
+```
 ### Articles list : waste of space
 Globally, I believe almost all font-size should/can be diminished of at least 0.1em. I have done so on mine, it looks much better.
 
@@ -24,7 +26,8 @@ Article in list are way to big in font & div height : reducing font & padding+ma
 ![Downsizing article list](http://img194.imageshack.us/img194/7016/screenshot3mmp.png)
 
 _(Coloring removed from the code snippet)_
-`.entry,.source
+```css
+.entry,.source
 {
 	margin:1px 50px 1px 5px;
 	padding:4px;
@@ -36,7 +39,8 @@ _(Coloring removed from the code snippet)_
 	font-weight:normal;
 	font-size:0.8em;
 	border:1px solid rgba(255, 255, 255, 0);
-}`
+}
+```
 
 ### Tags & sources left panel : waste of space
 
@@ -45,7 +49,8 @@ Could we have smaller div & fonts for upper links / tags / sources lists ?
 ![left panel downsizing](http://img62.imageshack.us/img62/7302/screenshot4nt.png)
 
 _(Coloring removed from the code snippet)_
-`#nav-sources li
+```css
+#nav-sources li
 {
 	position:relative;
 	cursor:pointer;
@@ -57,9 +62,11 @@ _(Coloring removed from the code snippet)_
 	overflow:hidden;
 	text-overflow:ellipsis;
 	-o-text-overflow:ellipsis;
-}`
+}
+```
 
-`#nav-tags li
+```css
+#nav-tags li
 {
 	position:relative;
 	cursor:pointer;
@@ -72,7 +79,8 @@ _(Coloring removed from the code snippet)_
 	overflow:hidden;
 	text-overflow:ellipsis;
 	-o-text-overflow:ellipsis;
-}`
+}
+```
 
 ### Colors :
 I believe the color theme could be much improved to match a bit more some good looking sites such as feedly, or even more Google Currents Android App. (not talking of space use, only color & sizing)
@@ -80,7 +88,8 @@ I believe the color theme could be much improved to match a bit more some good l
 ### Typesetting : justification
 I believe that justified text is better looking and easier to read if the columns are large enough (or the font size small enough, as suggested above).
 
-`.entry-content {
+```css
+.entry-content {
     display:none;
     -moz-column-count: 3;
     -moz-column-gap: 2em;
@@ -95,7 +104,8 @@ I believe that justified text is better looking and easier to read if the column
     margin-top:20px;
     line-height: 1.7em;
     text-align: justify;
-}`
+}
+```
 
 # Tablet Version
 
