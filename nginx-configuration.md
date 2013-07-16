@@ -21,7 +21,9 @@ If it still doesn't work look into your log files at `/var/log/nginx/rss.error.l
         location ~ ^/favicons/.*$ {
             try_files $uri /data/$uri;
         }
-        
+        location ~ ^/thumbnails/.*$ {
+            try_files $uri /data/$uri;
+        }
         location ~* ^/(data\/logs|data\/sqlite|config\.ini|\.ht) {
             deny all;
         }
