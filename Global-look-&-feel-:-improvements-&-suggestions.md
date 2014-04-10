@@ -110,3 +110,44 @@ I believe that justified text is better looking and easier to read if the column
 # Tablet Version
 
 # Smartphone version
+
+### Header : fixed header when scrolling down
+
+In Selfoss mobile the header scrolls out off view when you scroll down:
+
+![Header](http://www.evidente.de/public/selfoss_1.png)
+
+```css
+/* smartphone */
+@media only screen and (max-width: 641px) {
+    body {
+        padding:50px 0 0 0;
+    }
+    
+    #nav-mobile {
+        margin-top:-50px;
+        position:fixed;
+        z-index:999;
+    }
+    
+    #nav {
+        z-index:998;
+    }
+  
+    #fullscreen-entry .entry-toolbar {
+        margin-top:50px;
+    }
+    
+    .entry-toolbar  .entry-close {
+    margin:2px 0 0 -60px;
+    }
+    
+    #fullscreen-entry .entry{
+        padding-top:10px;
+        margin-top:80px
+    }
+    #fullscreen-entry .entry-title {
+        padding-top:10px;
+    }
+}
+```
