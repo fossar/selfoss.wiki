@@ -79,6 +79,7 @@ GET http://yourselfossurl.com/items
 * ``source`` _optional_ shows only items of a given source (id of the source)
 * ``offset`` _optional_ start listing with given n-th item (for pagination)
 * ``items`` _optional_ amount of items which should be returned (for pagination), maximum 200 items per request
+* ``updatedsince`` _optional_ only list items which are newer as given date in yyyy-mm-dd hh:mm:ss format
 
 **Response**
 
