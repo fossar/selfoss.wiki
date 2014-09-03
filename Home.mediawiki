@@ -8,3 +8,4 @@ Checkout the selfoss webpage for further information: http://selfoss.aditu.de
 * [http://selfoss.aditu.de/forum/index.php?id=2 FAQ and Troubleshooting]
 * [[Global look & feel : improvements & suggestions]]
 * [[Google Reader design]]
+* [[Feature Requests]]
