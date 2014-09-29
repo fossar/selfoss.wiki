@@ -50,7 +50,7 @@ When you are using a login protected page, you have to add the parameter ``usern
 For an initial login functionality in your app you can validate a username password combination:
 
 ``` 
-GET http://yourselfossurl.com/login
+GET https://yourselfossurl.com/login
 ``` 
 
 **Parameter**
