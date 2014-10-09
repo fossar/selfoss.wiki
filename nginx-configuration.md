@@ -61,3 +61,5 @@ location /selfoss {
             }
 }
 ```
+
+If ever you use nginx as front-end and apache as back end, [see this page](https://github.com/SSilence/selfoss/wiki/nginx-and-apache-configuration).
