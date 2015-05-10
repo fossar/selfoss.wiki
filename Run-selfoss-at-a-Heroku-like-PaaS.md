@@ -105,15 +105,6 @@ The file looks like this:
     
 You can adjust the update interval through the ENV variable ``SELFOSS_UPDATE_INTERVAL``. It defaults to 600 seconds.
 
-### One more thing
-
-As long as https://github.com/SSilence/selfoss/pull/652 is not merged, you need to add the following to the .htaccess file:
-
-    # set magic_quotes_gpc as f3 wouldn't start otherwise
-    <IfModule mod_php5.c>
-        php_value magic_quotes_gpc "1"
-    </IfModule>
-
 ## Deployment
 
 This is now very specific to your PaaS. I'll show the commands for the deis PaaS, those for Heroku will look very similar, probably those of Cloudfoundry as well.
@@ -136,7 +127,7 @@ Somehow you must get access to the application logs to do proper troubleshooting
 
 ### It does not start at all
 
-1. Check if your symptoms are the same as in #22 described. Then check if #652 is merged or apply the fix yourself. (Also see above about the same.)
+1. Check if your symptoms are the same as in #22 described. See #652 for a way to fix it. (Please make a note in the pull request #652 if you ran into problem #22.)
 2. Make sure your web process is scheduled. (E.g. ``deis ps:list`` and eventually ``deis ps:scale web=1``)
 3. Is the DB connection information correct? (You can also check if your PaaS applied the ENV correctly. In my case: ``deis run -- sh -c printenv``)
 
