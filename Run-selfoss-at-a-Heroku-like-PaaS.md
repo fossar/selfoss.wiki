@@ -1,4 +1,4 @@
-This guide shows you how to deploy selfoss on a Heroku-like PaaS. I explicitly say "Heroku-like" because I only tested it with [deis](http://deis.io/). But the steps for Heroku will be similar.
+This guide shows you how to deploy selfoss on a Heroku-like PaaS. I explicitly say "Heroku-like" because I only tested it with [deis](http://deis.io/). But the steps for Heroku or Cloudfoundry will be similar.
 
 ## Requirements
 
