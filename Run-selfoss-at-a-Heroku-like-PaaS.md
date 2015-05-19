@@ -121,6 +121,13 @@ First I created a new application on my PaaS. Then I pushed the configuration we
 
 You should now be able to access your selfoss instance through the web. But you can not login because you have not yet created the password hash. Do this now: https://yourselfoss.com/password. Copy the value and adjust the ``SELFOSS_PASSWORD`` variable in the `.env` file and finally re-upload the configuration (e.g. `deis config:push`).
 
+## Known Issues
+
+### No Favicons
+
+As selfoss stores some files, especially favicons, on the filesystem, you must call '/update' at least once manually. Usually the ``clock`` task runs in a separate container so it will put the favicons in a folder in his own container rather the container selfoss is delivered from. You still get the feeds updated because they are stored in the DB.
+
+This will get tricky if you deliver selfoss from multiple instances behind a loadbalancer.
 ## Troubleshooting
 
 Somehow you must get access to the application logs to do proper troubleshooting. On deis you get access to the logs by running ``deis logs``. The following things happened to me during the deployment before everything worked out:
