@@ -35,8 +35,9 @@ Also ensure that you are listening over TCP/IP since listening over sockets migh
 ```conf
 listen = 127.0.0.1:9000
 ```
-Save and exit vim, and then restart PHP-FPM:
+Save and exit vim, and then enable and restart PHP-FPM:
 ```bash
+systemctl enable php-fpm
 systemctl restart php-fpm
 ```
 
