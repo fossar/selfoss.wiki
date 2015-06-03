@@ -19,7 +19,8 @@ in server.modules uncomment "mod_rewrite"
 
 Add the following:
 
-```url.rewrite-once += (
+```
+url.rewrite-once += (
 "^/selfoss/favicon.ico$" => "/selfoss/public/favicon.ico",
  "^/selfoss/favicons/(.*)$" => "/selfoss/data/favicons/$1",
  "^/selfoss/thumbnails/(.*)$" => "/selfoss/data/thumbnails/$1",
