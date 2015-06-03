@@ -12,7 +12,7 @@ Configure lighttpd
 
 unzip (as root) selfoss into /var/www so the directory is /var/www/selfoss
 
-`sudo chown -R www-data:www-date /var/www/selfoss/`
+`sudo chown -R www-data:www-data /var/www/selfoss/`
 
 Edit "/etc/lighttpd/lighttpd.conf":
 in server.modules uncomment "mod_rewrite"
