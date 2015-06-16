@@ -15,7 +15,7 @@ Right Click on the zipped folder (selfoss v2.1.3)-> Extract here
 
 ####3. Copy the newly extracted folder 'selfoss' and paste it into the www directory (web directory) of your WAMP server 
 
-####4. Find and rename all the .htaccess files into htaccess  (** remove the dot **)
+####4. Find and rename all the .htaccess files into htaccess  (remove the dot)
 
 ####5. Make the following folders writeable:
 ```bash
