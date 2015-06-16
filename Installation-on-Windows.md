@@ -5,11 +5,11 @@ http://selfoss.aditu.de/, feel free to skip directly to step 9.**
 
 #### 1. Click the download selfoss button on the selfoss home page: 
 (Below the fancy box icon)
-``` bash
+``` 
 http://selfoss.aditu.de/
 ```
 ####2. Extract the zipped folder using some unzip utility such as WinZip
-```bash
+```
 Right Click on the zipped folder (selfoss v2.1.3)-> Extract here
 ```
 
@@ -24,7 +24,7 @@ data/favicons,
 data/logs, 
 data/thumbnails, 
 data/sqlite   
-public/ writeable
+public/
 ```
 **Tip:** If you don't have write permissions,
 ```
@@ -34,8 +34,8 @@ Right click on folder -> Properties -> Security tab -> Edit permissions
 - Change **DB type to mysql**
 - Set db_username and db_password as per your MySQL console configuration.
 
-```bash
 e.g.
+```ini
 [globals]
 db_type=mysql
 db_host=localhost
@@ -50,7 +50,7 @@ db_port=3306
 - Go to MySQL console
 - Use the command 
 
-```bash
+```sql
 create database selfoss;
 ```
 ** Note: Database will be automatically populated **
