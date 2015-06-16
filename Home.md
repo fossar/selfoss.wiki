@@ -15,6 +15,7 @@ Visit our support [Forum](http://selfoss.aditu.de/forum) for further questions. 
 * [[Installation on Debian Squeeze from Github]]
 * [[Installing on Raspberry Pi with lighttpd]]
 * [[Run selfoss at a Heroku like PaaS]]
+* [[Installation on Windows]]
 
 ### Server Configuration
 
