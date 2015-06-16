@@ -1,5 +1,3 @@
-﻿#Example step by step installation with WAMP server on Windows 7
-
 This is a detailed guide to get a working selfoss installation using **Apache server** & **MySQL** (WAMP server) with Windows 7 as the host OS. These steps can be used as guidance for installation in other Windows versions.
 
 **NOTE: If you're comfortable doing the windows equivalent of steps 1-4 provided on this page:
