@@ -45,7 +45,7 @@ Add the update to the root crontab: `sudo crontab -e`
 
 Then add the following:
 
-`*/35 6-23 * * * su - www-data -c "/usr/bin/php /var/www/selfoss/update.php"  >>/tmp/selfoss_update.log 2>&1`
+`*/35 6-23 * * * su - www-data -c "/usr/bin/php /var/www/selfoss/cliupdate.php"`
 
 Restart lighttpd: `sudo service lighttpd restart`
 
