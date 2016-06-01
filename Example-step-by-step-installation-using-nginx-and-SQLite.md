@@ -1,14 +1,14 @@
-This is a detailed guide to get a working selfoss installation using **nginx** and **SQLite** with Fedora 21 as the host OS. These steps can be used as guidance for installation in other distros by using the equivalent packages and the distro's package manager.
+This is a detailed guide to get a working selfoss installation using **nginx** and **SQLite** with Fedora 23 as the host OS. These steps can be used as guidance for installation in other distros by using the equivalent packages and the distro's package manager.
 
 #### Install the necessary packages:
 ```bash
-yum install nginx sqlite cronie wget curl unzip php php-fpm php-gd php-mbstring php-pdo php-tidy php-xml
+dnf install nginx sqlite cronie wget curl unzip php php-fpm php-gd php-mbstring php-pdo php-tidy php-xml
 ```
 
 #### Start nginx and enable the systemd service:
 ```bash
-systemctl enable nginx
 systemctl start nginx
+systemctl enable nginx
 ```
 
 #### Configure PHP:
@@ -37,18 +37,21 @@ listen = 127.0.0.1:9000
 ```
 Save and exit vim, and then enable and restart PHP-FPM:
 ```bash
-systemctl enable php-fpm
 systemctl restart php-fpm
+systemctl enable php-fpm
 ```
 
 #### Download the latest stable selfoss package onto your sever.
-At the time of writing this, 2.13 is the latest stable release.
+At the time of writing this, 2.15 is the latest stable release.
 ```bash
-mkdir -p /var/www/selfoss
+mkdir -p /tmp/selfoss
+cd /tmp/selfoss
+wget https://github.com/SSilence/selfoss/releases/download/2.15/selfoss-2.15.zip
+unzip selfoss-2.15.zip
+rm selfoss-2.15.zip
+cd ..
+mv selfoss/ /var/www
 cd /var/www/selfoss
-wget https://github.com/SSilence/selfoss/releases/download/2.13/selfoss-2.13.zip
-unzip selfoss-2.13.zip
-rm selfoss-2.13.zip
 ```
 
 #### Make the appropriate directories writable.
@@ -74,22 +77,28 @@ server {
     root /var/www/selfoss/;
     access_log /var/log/nginx/rss.access.log;
     error_log /var/log/nginx/rss.error.log;
+
     location ~* \ (gif|jpg|png) {
         expires 30d;
     }
+
     location ~ ^/favicons/.*$ {
         try_files $uri /data/$uri;
     }
+
     location ~ ^/thumbnails/.*$ {
         try_files $uri /data/$uri;
     }
+
     location ~* ^/(data\/logs|data\/sqlite|config\.ini|\.ht) {
         deny all;
     }
+
     location / {
         index index.php index.html index.htm;
         try_files $uri /public/$uri /index.php$is_args$args;
     }
+
     location ~ \.php$ {
         fastcgi_pass 127.0.0.1:9000;
         fastcgi_index index.php;
@@ -98,7 +107,7 @@ server {
     }
 }
 ```
-_Note:_ If you plan to enable password protection for selfoss, you should only be using SSL. There are plenty of guides available online for configuring nginx to redirect all http requests to https. Keep in mind that you can always use a self-signed certificate.
+__Note:__ If you plan to enable password protection for selfoss, you should only be using SSL. There are plenty of guides available online for configuring nginx to redirect all http requests to https. Keep in mind that you can always use a self-signed certificate.
 
 #### Restart nginx and start using selfoss!!
 ```bash
@@ -111,10 +120,12 @@ As a regular user (non-root):
 ```bash
 crontab -e
 ```
-Now add the following rule for automatically fetching updates every 15 minutes:
+Now add the following rule for automatically fetching updates every 30 minutes:
 ```bash
-*/15 * * * * /usr/bin/curl -s -k 'http://rss.yourdomain.com/update' >/dev/null
+*/30 * * * * /usr/bin/curl -Ls 'http://rss.yourdomain.com/update' >/dev/null
 ```
+If you're using a self-signed certificate, you can also use the `-k` option with curl.
+
 After saving your cron job:
 ```bash
 cp /var/www/selfoss/defaults.ini /var/www/selfoss/config.ini
