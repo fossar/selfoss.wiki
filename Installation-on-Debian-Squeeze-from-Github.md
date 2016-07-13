@@ -1,7 +1,7 @@
 Installation
 ============
 
-> $ sudo aptitude install lighttpd git php5-cgi php5-sqlite php5-gd git
+> $ sudo aptitude install lighttpd git php5-cgi php5-sqlite php5-gd
 >
 > $ sudo lighty-enable-mod fastcgi-php  
 > $ sudo /etc/init.d/lighttpd force-reload
