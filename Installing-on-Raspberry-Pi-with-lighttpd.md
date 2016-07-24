@@ -16,6 +16,7 @@ unzip (as root) selfoss into /var/www so the directory is /var/www/selfoss
 
 Edit "/etc/lighttpd/lighttpd.conf":
 in server.modules uncomment "mod_rewrite"
+also, check if server.document_root is set to "/var/www", if it's not, change that accordingly
 
 Add the following:
 
