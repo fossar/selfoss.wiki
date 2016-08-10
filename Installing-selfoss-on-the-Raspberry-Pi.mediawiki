@@ -4,7 +4,7 @@
 
 Install dependencies
 ```
-sudo aptitude install apache2 php5 php5-sqlite libapache2-mod-php5
+sudo aptitude install apache2 php5 php5-sqlite php5-gd libapache2-mod-php5
 ```
 
 
