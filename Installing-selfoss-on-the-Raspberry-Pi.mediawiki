@@ -2,7 +2,13 @@
 
 ''As Raspbian is an ARM port of Debian Wheezy, these hints may also help others trying to install selfoss on a Debian-based Linux system such as Mint or Ubuntu.''
 
-First unpack the ZIP file in /var/www/selfoss, and make some directories writable for the web server:
+Install dependencies
+```
+sudo aptitude install apache2 php5 php5-sqlite libapache2-mod-php5
+```
+
+
+Then unpack the ZIP file in /var/www/selfoss, and make some directories writable for the web server:
 ```
 sudo mkdir /var/www/selfoss
 sudo chown $USER /var/www/selfoss
