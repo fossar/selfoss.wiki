@@ -5,9 +5,6 @@ Please make sure all directories/files in public/ as well as data/favicons are r
 If it still doesn't work look into your log files at `/var/log/nginx/rss.error.log`.
 
 ``` nginx
-upstream backend {
-    server unix:/var/run/php-fpm.sock;
-}
 server {
     listen 80;
     listen 443 ssl;
@@ -18,43 +15,41 @@ server {
     location ~* \ (gif|jpg|png) {
         expires 30d;
     }
-    location ~ ^/favicons/.*$ {
-        try_files $uri /data/$uri;
-    }
-    location ~ ^/thumbnails/.*$ {
+    location ~ ^/(favicons|thumbnails)/.*$ {
         try_files $uri /data/$uri;
     }
     location ~* ^/(data\/logs|data\/sqlite|config\.ini|\.ht) {
         deny all;
     }
     location / {
-        index index.php index.html index.htm;
+        index index.php;
         try_files $uri /public/$uri /index.php$is_args$args;
     }
     location ~ \.php$ {
-        fastcgi_pass backend;
+        fastcgi_pass unix:/var/run/php-fpm/php-fpm.sock;
         fastcgi_index index.php;
-        fastcgi_param SCRIPT_FILENAME $document_root/$fastcgi_script_name;
-        include fastcgi_params;
+        include fastcgi.conf;
     }
 }
 ```
 
-As an alternative which denys more stuff by default, I used the following location block.  selfoss is installed at /usr/share/webapps/selfoss
+As an alternative which denies more stuff by default and is accessible from a subdirectory instead of separate domain, I added the following location block to my server block. selfoss is installed at /usr/share/webapps/selfoss
 
 ``` nginx
 location /selfoss {
     root /usr/share/webapps;
+    access_log /var/log/nginx/rss.access.log;
+    error_log /var/log/nginx/rss.error.log;
     location ~ \.php$ {
-        fastcgi_pass    unix:/var/run/php-fpm/php-fpm.sock;
-        fastcgi_index   index.php;
-        include         fastcgi.conf;
+        fastcgi_pass unix:/var/run/php-fpm/php-fpm.sock;
+        fastcgi_index index.php;
+        include fastcgi.conf;
+    }
+    location ~ ^/selfoss/((favicons|thumbnails)/.+)$ {
+        try_files /selfoss/data/$1 =404;
     }
     location ~ ^/selfoss/$ {
         index index.php;
-    }
-    location ~ ^/selfoss/favicons/(.+)$ {
-        try_files /selfoss/data/favicons/$1 =404;
     }
     location ~ ^/selfoss/(.+)$ {
         try_files /selfoss/public/$1 /selfoss/index.php$is_args$args;
