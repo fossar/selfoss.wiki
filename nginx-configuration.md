@@ -9,8 +9,8 @@ upstream backend {
     server unix:/var/run/php-fpm.sock;
 }
 server {
-    listen [::]:80;
-    listen [::]:443 ssl;
+    listen 80;
+    listen 443 ssl;
     server_name rss.yourdomain.com;
     root /var/www/selfoss/;
     access_log /var/log/nginx/rss.access.log;
