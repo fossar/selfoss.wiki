@@ -17,6 +17,11 @@ Visit our support [Forum](http://selfoss.aditu.de/forum) for further questions. 
 * [[Run selfoss at a Heroku like PaaS]]
 * [[Installation on Windows]]
 
+### Modifications
+
+* [[Third-party spouts]]
+* [[Maintained feature patches]]
+
 ### Server Configuration
 
 * [[Lighttpd configuration]]
