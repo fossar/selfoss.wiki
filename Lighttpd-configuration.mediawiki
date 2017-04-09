@@ -43,3 +43,13 @@ to php.ini (check, where is it on your system), or by
   php_flag zlib.output_compression On
 
 in .htaccess file, which is still consulted by php even though it is running under lighttpd
+
+== Upgrading from selfoss 2.17 or lower ==
+
+Since version 2.18, selfoss uses query strings to bust cache. If you used the directives similar to the ones above, you will need to add support for query strings – replace
+
+ "^/selfoss/(.*.(js|ico|gif|jpg|png|css|asc|txt|eot|woff|ttf|svg))$" => "/selfoss/public/$1",
+
+with
+
+ "^/selfoss/([^\?]*.(js|ico|gif|jpg|png|css|asc|txt|eot|woff|ttf|svg))(\?.*)?$" => "/selfoss/public/$1",
