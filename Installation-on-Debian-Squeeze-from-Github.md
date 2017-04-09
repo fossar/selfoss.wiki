@@ -30,7 +30,7 @@ To the end, some rewrite rules (also see [here](Lighttpd-configuration/)):
      "^/favicons/(.*)$" => "/data/favicons/$1",
      "^/thumbnails/(.*)$" => "/data/thumbnails/$1",
      "^/public/" => "$0",
-     "^/(.*.(js|ico|gif|jpg|png|css|asc|txt|eot|woff|ttf|svg))$" => "/public/$1",
+     "^/([^\?]*\.(js|ico|gif|jpg|png|css|asc|txt|eot|woff|ttf|svg))(\?.*)?$" => "/public/$1",
      "^/(.*)" => "/index.php?$1"
      )
 
