@@ -119,6 +119,8 @@ Modern PaaS leverage ``git`` to publish to them. This has the advantage that you
 
 First I created a new application on my PaaS. Then I pushed the configuration we prepared in ``.env``. An finally I uploaded the code to the PaaS.
 
+Since the 
+
 You should now be able to access your selfoss instance through the web. But you can not login because you have not yet created the password hash. Do this now: https://yourselfoss.com/password. Copy the value and adjust the ``SELFOSS_PASSWORD`` variable in the `.env` file and finally re-upload the configuration (e.g. `deis config:push`).
 
 ## Known Issues
