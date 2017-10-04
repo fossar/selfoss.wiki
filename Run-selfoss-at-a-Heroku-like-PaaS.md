@@ -23,6 +23,7 @@ If you want a specific version, you should check that version out:
 Now we need to add a few files:
 
     $ touch .env
+    $ touch .buildpacks
     $ touch Procfile
     $ touch clock.sh
 
@@ -34,7 +35,7 @@ Usually we configure selfoss by creating a "config.ini" file. But in 'the cloud'
 
 The ``.env`` file is a file that contains all the ENV variables that'll later be made available to our application by the PaaS. A basic sample is shown below
 
-    BUILDPACK_URL=https://github.com/heroku/heroku-buildpack-php
+    BUILDPACK_URL=https://github.com/heroku/heroku-buildpack-multi
     SELFOSS_DB_TYPE=mysql
     SELFOSS_DB_HOST=10.0.0.100
     SELFOSS_DB_PORT=3306
@@ -55,6 +56,13 @@ The ``.env`` file is a file that contains all the ENV variables that'll later be
 * PASSWORD: After the first deployment, open your selfoss instance in the browser and point it to the "/password" page. Use this page to generate the hashed & salted password, which you put here afterwards. (And don't forget to re-submit the config once you've changed it in here!)
 * USERNAME: again, obvious.
 * BASE_URL: Some PaaS don't somehow hide the real URL through which the user accesses because they do a lot of proxying and therefore the auto-detection of the client facing URL breaks. Put your full URL here. I think you can omit the protocol and write "://yourselfoss.com", but I don't use that and didn't test it.
+
+Since version 2.18, selfoss no longer bundles the JavaScript libraries – it needs Node.js buildpack in addition to PHP one to obtain them. The ``.buildpacks`` file contains a list of buildpacks to use.
+
+    https://github.com/heroku/heroku-buildpack-nodejs
+    https://github.com/heroku/heroku-buildpack-php
+
+On Heroku, you can also run ``heroku buildpacks:add --index 1 heroku/nodejs`` instead of creating the file, see https://devcenter.heroku.com/articles/using-multiple-buildpacks-for-an-app
 
 ### Our processes in the ``Procfile``
 
@@ -118,8 +126,6 @@ Modern PaaS leverage ``git`` to publish to them. This has the advantage that you
     $ git push deis
 
 First I created a new application on my PaaS. Then I pushed the configuration we prepared in ``.env``. An finally I uploaded the code to the PaaS.
-
-Since the 
 
 You should now be able to access your selfoss instance through the web. But you can not login because you have not yet created the password hash. Do this now: https://yourselfoss.com/password. Copy the value and adjust the ``SELFOSS_PASSWORD`` variable in the `.env` file and finally re-upload the configuration (e.g. `deis config:push`).
 
