@@ -20,6 +20,7 @@ selfoss offers an restful JSON API for applications. If you are a programmer of 
 * [Tags: Set color of tag](#tags_color)
 
 <a name="basics"/>
+
 # Basics
 
 You can access selfoss by using the same backend as selfoss user interface: The restful HTTP JSON API. There are a few urls where you can get information from selfoss and some for updating data. Assume you want all tags for rendering this in your own app. You have to make an HTTP GET call on the url /tags:
@@ -38,11 +39,13 @@ The result is following JSON formatted response (in this example two tags "blog"
 Following docs shows you which calls are possible and which response you can expect.
 
 <a name="errors"/>
+
 # Errors
 
 If any error occures an HTTP 400 Bad Request Response will returned. The body contains the error message.
 
 <a name="authentication"/>
+
 # Authentication
 
 When you are using a login protected page, you have to add the parameter ``username`` and ``password`` in every request (as GET or POST parameter). The logical consequence is that you have to use **https**.
@@ -66,6 +69,7 @@ GET https://yourselfossurl.com/login
 ***
 
 <a name="items_list_items"/>
+
 # Items/Articles: List items
 
 ``` 
@@ -122,6 +126,7 @@ Every item has following parameters:
 ***
 
 <a name="items_mark_as_read"/>
+
 # Items/Articles: Mark item as read
 
 ``` 
@@ -140,6 +145,7 @@ POST http://yourselfossurl.com/mark/@item
 ***
 
 <a name="items_mark_as_unread"/>
+
 # Items/Articles: Mark item as unread
 
 ``` 
@@ -158,6 +164,7 @@ POST http://yourselfossurl.com/unmark/@item
 ***
 
 <a name="items_mark_list_as_unread"/>
+
 # Items/Articles: Mark a list of items as read
 
 ``` 
@@ -176,6 +183,7 @@ POST http://yourselfossurl.com/mark/
 ***
 
 <a name="items_mark_as_starred"/>
+
 # Items/Articles: Mark item as starred
 
 ``` 
@@ -194,6 +202,7 @@ POST http://yourselfossurl.com/starr/@item
 ***
 
 <a name="items_mark_as_not_starred"/>
+
 # Items/Articles: Mark item as not starred
 
 ``` 
@@ -212,6 +221,7 @@ POST http://yourselfossurl.com/unstarr/@item
 ***
 
 <a name="items_statistics"/>
+
 # Items/Articles: Statistics
 
 Returns basic statistic: number of unread items, number of all items, number of starred items.
@@ -233,6 +243,7 @@ none
 ***
 
 <a name="sources_list"/>
+
 # Sources: List sources
 
 Returns a list/array of all sources which was found ordered by title.
@@ -283,6 +294,7 @@ Every item has following parameters:
 ***
 
 <a name="sources_add_update"/>
+
 # Sources: Add or update source
 
 ``` 
@@ -308,6 +320,7 @@ POST http://yourselfossurl.com/source
 ***
 
 <a name="sources_delete"/>
+
 # Sources: Delete source
 
 ``` 
@@ -326,6 +339,7 @@ DELETE http://yourselfossurl.com/source/@id
 ***
 
 <a name="sources_spouts"/>
+
 # Sources: Get available spouts
 
 Returns all available spouts (types of sources). Every spout has it own parameters.
@@ -384,6 +398,7 @@ Every entry has following parameters:
 ***
 
 <a name="sources_stats"/>
+
 # Sources: Get unread items per source
 
 ``` 
@@ -413,6 +428,7 @@ Every entry has following parameters:
 ***
 
 <a name="tags_list"/>
+
 # Tags: List all tags
 
 ``` 
@@ -441,6 +457,7 @@ Every entry has following parameters:
 ***
 
 <a name="tags_color"/>
+
 # Tags: Set color of tag
 
 ``` 
