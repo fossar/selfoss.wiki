@@ -75,7 +75,7 @@ The `Procfile` looks like this:
 
 *Note:* Never start more than one instance of the clock process on your PaaS. Also, some PaaS don't run the *clock* process by default, so you have to set it manually to one instance. (E.g. with deis: ``deis ps:scale clock=1``).
 
-### Our henchman, the ``update.sh`` script
+### Our henchman, the ``clock.sh`` script
 
 This script will call the ``update.php`` file from the command-line (i.e. ``php update.php``) and then wait a certain amount of time, just to call the ``update.php`` file once more. And again, and again, and again.
 
