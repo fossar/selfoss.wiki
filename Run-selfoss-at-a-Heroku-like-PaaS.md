@@ -77,7 +77,7 @@ The `Procfile` looks like this:
 
 ### Our henchman, the ``clock.sh`` script
 
-This script will call the ``update.php`` file from the command-line (i.e. ``php update.php``) and then wait a certain amount of time, just to call the ``update.php`` file once more. And again, and again, and again.
+This script will call the ``cliupdate.php`` file from the command-line (i.e. ``php cliupdate.php``) and then wait a certain amount of time, just to call the ``cliupdate.php`` file once more. And again, and again, and again.
 
 The file looks like this:
 
@@ -106,7 +106,7 @@ The file looks like this:
     while :
     do
     	echo "Update now."
-    	php update.php
+    	php cliupdate.php
     	echo "Sleep now for ${SELFOSS_UPDATE_INTERVAL-600}"
     	sleep ${SELFOSS_UPDATE_INTERVAL-600}
     done
