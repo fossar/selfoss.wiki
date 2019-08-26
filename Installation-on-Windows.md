@@ -3,33 +3,35 @@ This is a detailed guide to get a working selfoss installation using **Apache se
 **NOTE: If you're comfortable doing the windows equivalent of steps 1-4 provided on this page:
 http://selfoss.aditu.de/, feel free to skip directly to step 9.**
 
-#### 1. Click the download selfoss button on the selfoss home page: 
+#### 1. Click the download selfoss button on the selfoss home page:
 (Below the fancy box icon)
-``` 
+```
 http://selfoss.aditu.de/
 ```
-####2. Extract the zipped folder using some unzip utility such as WinZip
+
+#### 2. Extract the zipped folder using some unzip utility such as WinZip
 ```
 Right Click on the zipped folder (selfoss v2.1.3)-> Extract here
 ```
 
-####3. Copy the newly extracted folder 'selfoss' and paste it into the www directory (web directory) of your WAMP server 
+#### 3. Copy the newly extracted folder 'selfoss' and paste it into the www directory (web directory) of your WAMP server
 
-####4. Find and rename all the .htaccess files into htaccess  (remove the dot)
+#### 4. Find and rename all the .htaccess files into htaccess (remove the dot)
 
-####5. Make the following folders writeable:
+#### 5. Make the following folders writeable:
 ```bash
-data/cache,    
-data/favicons, 
-data/logs, 
-data/thumbnails, 
-data/sqlite   
+data/cache,
+data/favicons,
+data/logs,
+data/thumbnails,
+data/sqlite
 public/
 ```
 **Tip:** If you don't have write permissions,
 ```
 Right click on folder -> Properties -> Security tab -> Edit permissions
 ```
+
 #### 6. Create a copy of file called defaults (extension is .ini) and rename it to config and make the following changes: (config.ini will override default.ini)
 - Change **DB type to mysql**
 - Set db_username and db_password as per your MySQL console configuration.
@@ -44,11 +46,12 @@ db_username=root
 db_password=
 db_port=3306
 ```
-** Note: Do not delete the [globals] line.**         
-####7.In mysql the database selfoss will not be automatically created.
+** Note: Do not delete the [globals] line.**
+
+#### 7. In mysql the database selfoss will not be automatically created.
 
 - Go to MySQL console
-- Use the command 
+- Use the command
 
 ```sql
 create database selfoss;
@@ -59,7 +62,7 @@ create database selfoss;
 Windows equivalent of linux terminologies:
 
 cronjob - **scheduled task**  
-crontab- A program which triggers the cronjob. Here we are using a **batch file**
+crontab - A program which triggers the cronjob. Here we are using a **batch file**
 
 To update the feeds,
 
@@ -74,7 +77,7 @@ Add the path where php is installed & don't forget to end with a semicolon.
 ```bash
 e.g. C:\wamp\bin\php\php5.5.12;
 ```
-####9. Next create a batch file: (This is our windows equivalent of crontab)
+#### 9. Next create a batch file: (This is our windows equivalent of crontab)
 
 - Open up a new file in a text editor, such as notepad.
 
@@ -84,7 +87,7 @@ Enter the following line:
 ```bash
 e.g. start localhost/www/selfoss v2.1.3/update
 ```
-####10. Go to Windows Task Scheduler.
+#### 10. Go to Windows Task Scheduler.
 - Right click on Computer-> Manage 
 - In System Tools, Expand Task Scheduler  and Click on Task Scheduler Library
 - Click on create task button on Actions pane on right hand side
@@ -96,7 +99,7 @@ e.g. start localhost/www/selfoss v2.1.3/update
 
 Your feeds will be updated every 5 minutes.
 
-####Some important notes:
+#### Some important notes:
 1. Check the apache server **error log** for any errors. On your WAMP server, go to 
 ```
 WAMP server->apache->error log
