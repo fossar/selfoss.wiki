@@ -1,6 +1,8 @@
-When using Selfoss on my desktop computer, I found myself narrowing down the browser width so the responsive design would kick in the smaller screen view, which floats the toolbar at the top.  But I came up with something better by adding some CSS to my user.css file.  With this CSS, Selfoss, also like the tablet/phone view, the expanded entry fills the whole entry window.  `auto_collapse=1` in your config file is probably a good idea.  There is actually 2 somewhat distinct toolbars in Selfoss, one for desktop/notebook and one for tablet phone.  This shows the desktop/notebook toolbar. 
+![](https://i.imgur.com/HwllTIi.png)
 
-**Sorry, but this will only work for the development ver 2.19.**
+When using Selfoss on my desktop computer, I found myself narrowing down the browser width so the responsive design would kick in the smaller screen view, which floats the toolbar at the top.  But I came up with something better by adding some CSS to my user.css file.  With this CSS, the expanded entry fills the whole entry window, also like the tablet/phone view.  `auto_collapse=1` in your config file is probably a good idea.  There is actually 2 somewhat distinct toolbars in Selfoss, one for desktop/notebook and one for tablet/phone.  This shows the desktop/notebook toolbar. 
+
+This will only work for the in development ver. 2.19.
 
 If you do not have a user.css file, create one in your Selfoss root folder and add this:
 ```
