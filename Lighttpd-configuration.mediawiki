@@ -4,7 +4,8 @@
  "^/selfoss/favicon.ico$" => "/selfoss/public/favicon.ico",
  "^/selfoss/favicons/(.*)$" => "/selfoss/data/favicons/$1",
  "^/selfoss/thumbnails/(.*)$" => "/selfoss/data/thumbnails/$1",
- "^/selfoss/([^\?]*.(js|ico|gif|jpg|png|css|asc|txt|eot|woff|ttf|svg))(\?.*)?$" => "/selfoss/public/$1",
+ "^/selfoss/([^\?]*\.(js|ico|gif|jpg|png|css|asc|txt|eot|woff|woff2|ttf|svg|map))(\?.*)?$" => "/selfoss/public/$1",
+ "^/selfoss/(user\.(js|css))(\?.*)?$" => "/selfoss/$1",
  "^/selfoss/index.php(.*)$" => "$0",
  "^/selfoss/([^\?]*)(\?(.*))?" => "/selfoss/index.php?$3",
  "^/selfoss/public/" => "$0",
@@ -21,7 +22,8 @@ Note (alternative setup): probably a more terse and a bit more secure (restricti
     "^/selfoss/favicon.ico$" => "/selfoss/public/favicon.ico",
     "^/selfoss/favicons/(.*)$" => "/selfoss/data/favicons/$1",
     "^/selfoss/thumbnails/(.*)$" => "/selfoss/data/thumbnails/$1",
-    "^/selfoss/([^\?]*\.(js|ico|gif|jpg|png|css|asc|txt|eot|woff|ttf|svg))(\?.*)?$" => "/selfoss/public/$1",
+    "^/selfoss/(user\.(js|css))(\?.*)?$" => "/selfoss/$1",
+    "^/selfoss/([^\?]*\.(js|ico|gif|jpg|png|css|asc|txt|eot|woff|woff2|ttf|svg|map))(\?.*)?$" => "/selfoss/public/$1",
     #"^/selfoss/(.*?)(\?.+)?" => "/selfoss/index.php/$1$2",
     "^/selfoss/(.*)" => "/selfoss/index.php$1"
   )
@@ -53,3 +55,15 @@ Since version 2.18, selfoss uses query strings to bust cache. If you used the di
 with
 
  "^/selfoss/([^\?]*.(js|ico|gif|jpg|png|css|asc|txt|eot|woff|ttf|svg))(\?.*)?$" => "/selfoss/public/$1",
+
+== Upgrading from selfoss 2.18 or lower ==
+
+Since version 2.19, selfoss builds map files for easier debugging of client code. If you used the directives similar to the ones above, you might want to modify the configuration to mention the `map` extension:
+
+    "^/selfoss/([^\?]*\.(js|ico|gif|jpg|png|css|asc|txt|eot|woff|woff2|ttf|svg|map))(\?.*)?$" => "/selfoss/public/$1",
+
+If you use customization, you might also want to add
+
+    "^/selfoss/(user\.(js|css))(\?.*)?$" => "/selfoss/$1",
+
+These files were previously included in the main CSS/JS bundle built at run-time but since we now delegate the asset bundling to Parcel, they need to be loaded separately.
