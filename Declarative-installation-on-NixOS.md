@@ -199,7 +199,7 @@ in {
   # I was not able to pass the variables through services.phpfpm.pools.reader.phpEnv:
   # https://github.com/NixOS/nixpkgs/issues/79469#issuecomment-631461513
   systemd.services.phpfpm-reader.environment = settingsEnv;
-  systemd.services.phpfpm-reader.serviceConfig.StateDirectory = "selfoss";
+  systemd.services.phpfpm-reader.serviceConfig.StateDirectory = "selfoss"; # TODO: make it create cache, sqlite, thumbnails and favicons subdirectories.
 
   systemd.services.selfoss-update = {
     serviceConfig = {
