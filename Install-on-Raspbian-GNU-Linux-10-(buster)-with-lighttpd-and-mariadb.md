@@ -80,3 +80,8 @@ Add this line to the crontab and save and quit:
 ```
 */15 * * * * curl --silent --show-error -m 3300 -k https://127.0.0.1/selfoss/update >>/var/log/selfoss_update.log > /dev/null
 ```
+Restart lighttpd: 
+```
+sudo service lighttpd restart
+```
+Open selfoss in your web browser by going to http://{host-ip-address}/selfoss The first run may give a timeout error whilst it sets up the environment. From then on it should work fine.
