@@ -12,10 +12,12 @@ Visit our support [Forum](https://selfoss.aditu.de/forum) for further questions.
 ### Installation Instructions
 
 * [[Example step by step installation using nginx and SQlite]]
+* [[Install on Raspbian GNU Linux 10 (buster) with lighttpd and mariadb]]
 * [[Installation on Debian Squeeze from Github]]
 * [[Installing on Raspberry Pi with lighttpd]]
 * [[Run selfoss at a Heroku like PaaS]]
 * [[Installation on Windows]]
+* [[Declarative installation on NixOS]]
 
 ### Upgrade
 
@@ -25,6 +27,11 @@ Visit our support [Forum](https://selfoss.aditu.de/forum) for further questions.
 
 * [[Third-party spouts]]
 * [[Maintained feature patches]]
+
+#### Style customizations
+
+* [[How to Make Toolbar Float at the Top of Expanded Entries for Bigger Screens]]
+* [[Improving Selfoss Usability for Mouse and Small Screens with user.css]]
 
 ### Server Configuration
 
