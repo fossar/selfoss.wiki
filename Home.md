@@ -1,13 +1,13 @@
-Checkout the selfoss webpage for further information: http://selfoss.aditu.de
+Checkout the selfoss webpage for further information: https://selfoss.aditu.de
 
-Visit our support [Forum](http://selfoss.aditu.de/forum) for further questions. Especially see our [FAQ and Troubleshooting](http://selfoss.aditu.de/forum/index.php?id=2) section there.
+Visit our support [Forum](https://selfoss.aditu.de/forum) for further questions. Especially see our [FAQ and Troubleshooting](http://selfoss.aditu.de/forum/index.php?id=2) section there.
 
 ### Documentation
 
 * [[Restful API for Apps or any other external access]]
-* [Installation](http://selfoss.aditu.de/#installation)
-* [Configuration](http://selfoss.aditu.de/#configuration)
-* [Configuration Params]( http://selfoss.aditu.de/#configuration_params)
+* [Installation](https://selfoss.aditu.de/#installation)
+* [Configuration](https://selfoss.aditu.de/#configuration)
+* [Configuration Params](https://selfoss.aditu.de/#configuration_params)
 
 ### Installation Instructions
 
