@@ -34,6 +34,7 @@ Visit our support [Forum](https://selfoss.aditu.de/forum) for further questions.
 
 * [[How to Make Toolbar Float at the Top of Expanded Entries for Bigger Screens]]
 * [[Improving Selfoss Usability for Mouse and Small Screens with user.css]]
+* [Dark theme](https://github.com/fossar/selfoss/issues/1094#issuecomment-466178382)
 
 ### Server Configuration
 
