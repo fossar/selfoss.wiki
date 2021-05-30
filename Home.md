@@ -1,6 +1,8 @@
-Checkout the selfoss webpage for further information: https://selfoss.aditu.de
+This is community-maintained wiki, some pages might be out of date.
 
-Visit our support [Forum](https://selfoss.aditu.de/forum) for further questions. Especially see our [FAQ and Troubleshooting](http://selfoss.aditu.de/forum/index.php?id=2) section there.
+Checkout the selfoss web site for further information: https://selfoss.aditu.de
+
+Visit our support [Forum](https://selfoss.aditu.de/forum) for further questions. Especially see our [FAQ and Troubleshooting](https://selfoss.aditu.de/forum/index.php?id=2) section there.
 
 ### Documentation
 
