@@ -65,11 +65,11 @@ We will leave downloading and installing selfoss to Nix. selfoss will be loaded 
 
 stdenv.mkDerivation rec {
   pname = "selfoss";
-  version = "2.19-664481d";
+  version = "2.19-2691ca9";
 
   src = fetchurl {
-    url = "https://dl.bintray.com/fossar/selfoss/selfoss-${version}.zip";
-    sha256 = "gnGpcCBHjQvdL5GJyU7fDDV0eACJtcnySBnhZ2PiThw=";
+    url = "https://dl.cloudsmith.io/public/fossar/selfoss-git/raw/names/selfoss.zip/versions/${version}/selfoss-${version}.zip";
+    sha256 = "0dnrq7yba177j2630yr60pjsmb33fz8n4s34cbs9wdak93dl625n";
   };
 
   nativeBuildInputs = [
@@ -79,9 +79,6 @@ stdenv.mkDerivation rec {
   installPhase = ''
     runHook preInstall
 
-    # Enable debug mode.
-    substituteInPlace src/common.php --replace "\$f3->set('DEBUG', 0);" "\$f3->set('DEBUG', 1);"
-
     cp -r . $out
 
     runHook postInstall
@@ -90,7 +87,7 @@ stdenv.mkDerivation rec {
   meta = {
     description = "Multipurpose RSS reader and aggregation web app";
     homepage = "https://selfoss.aditu.de";
-    license = lib.licenses.gpl3Only;
+    license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ jtojnar ];
     platforms = lib.platforms.all;
   };
