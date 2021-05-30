@@ -1,3 +1,5 @@
+## Basic installation
+
 [NixOS](https://nixos.org/nixos/) contains a [module](https://github.com/NixOS/nixpkgs/blob/0107ee8c322e57cdb2ebcc1c9c4286ff7db53d5c/nixos/modules/services/web-apps/selfoss.nix) for installing selfoss as a PHP-FPM service.
 
 By default the module assumes a nginx server so we will need to set it up too.
@@ -53,6 +55,8 @@ You can also choose a different database engine using `services.selfoss.database
 
 The module however installs selfoss into mutable `/var/lib/selfoss` which can potentially be exploited. Additionally, it runs a stable version of selfoss, but we might want to install development build to get the latest and greatest features.
 
+## Using nightly releases of selfoss with immutable root
+
 We will leave downloading and installing selfoss to Nix. selfoss will be loaded from a read-only directory in Nix store so data will need to be written to a different location. We will use systemd for that.
 
 
@@ -101,12 +105,13 @@ let
   settings = {
     username = "myname";
     password = "$2y$10$V5mUC2qhO4hGaiIi/d.IhOAuTu6PYAwHvIDI5FjrhakOPo1XA4hz6";
-    auto_mark_as_read = "1";
+    auto_mark_as_read = true;
     share = "p";
     homepage = "unread";
     datadir = "/var/lib/selfoss";
     logger_destination = "file:php://stderr";
     logger_level = "DEBUG";
+    debug = 1; # extra logging info
     base_url = "http://reader.example.org/";
     items_lifetime = "9999";
   };
