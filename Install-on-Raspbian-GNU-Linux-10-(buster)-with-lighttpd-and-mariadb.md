@@ -2,7 +2,7 @@ A few things have changed since the other install guides for the Raspberry Pi wa
 
 Install [mariadb](https://mariadb.org/), [php](https://www.php.net/) and [lighttpd](https://www.lighttpd.net/):
 ```
-sudo apt install php-mysql php-gd php-cgi php-http lighttpd mariadb-server mariadb-client
+sudo apt install php-mysql php-gd php-cgi php-http php-xml lighttpd mariadb-server mariadb-client
 ```
 
 Secure the mariadb installation by running:
@@ -27,7 +27,7 @@ sudo /usr/sbin/lighttpd-enable-mod fastcgi fastcgi-php
 ```
 Change the `max_execution_time` to 60 in `/etc/php/7.4/cgi/php.ini` by running this command:
 ```
-sudo sed -i 's/max_execution_time = .*/max_execution_time = '60'/' /etc/php/7.3/cgi/php.ini
+sudo sed -i 's/max_execution_time = .*/max_execution_time = '60'/' /etc/php/7.4/cgi/php.ini
 ```
 
 Download and extract selfoss:
@@ -57,7 +57,7 @@ Replace 'SECURE_PASSWORD' with the secure password you created when creating the
 
 Edit `/var/www/html/selfoss/.htaccess` uncomment "RewriteBase /selfoss"
 
-Edit `/etc/lighttpd/lighttpd.conf`: in server.modules uncomment "mod_rewrite"
+Edit `/etc/lighttpd/lighttpd.conf`: in server.modules uncomment/add "mod_rewrite"
 Also add these rewrite rules:
 ```
 url.rewrite-once += (
