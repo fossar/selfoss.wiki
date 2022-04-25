@@ -25,7 +25,7 @@ Enable fastcgi for php in lighttpd:
 ```
 sudo /usr/sbin/lighttpd-enable-mod fastcgi fastcgi-php
 ```
-Change the `max_execution_time` to 60 in `/etc/php/7.3/cgi/php.ini` by running this command:
+Change the `max_execution_time` to 60 in `/etc/php/7.4/cgi/php.ini` by running this command:
 ```
 sudo sed -i 's/max_execution_time = .*/max_execution_time = '60'/' /etc/php/7.3/cgi/php.ini
 ```
@@ -40,7 +40,7 @@ sudo chmod g+w /var/www/html/selfoss/data/cache /var/www/html/selfoss/data/favic
 ```
 Take a copy of the default configuration file:
 ```
-sudo cp /var/www/html/selfoss/default.ini /var/www/html/selfoss/config.ini
+sudo cp /var/www/html/selfoss/defaults.ini /var/www/html/selfoss/config.ini
 ```
 Modify the config.ini to have this database configuration:
 ```
