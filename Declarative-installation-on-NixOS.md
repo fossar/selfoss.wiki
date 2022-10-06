@@ -20,19 +20,7 @@ By default the module assumes a nginx server so we will need to set it up too.
         "reader.example.org" = {
           root = "/var/lib/selfoss"; # hardcoded in the module
           extraConfig = ''
-            location ~* \ (gif|jpg|png) {
-              expires 30d;
-            }
-            location ~ ^/(favicons|thumbnails)/.*$ {
-              try_files $uri /data/$uri;
-            }
-            location ~* ^/(data\/logs|data\/sqlite|config\.ini|\.ht) {
-              deny all;
-            }
-            location / {
-              index index.php;
-              try_files $uri /public/$uri /index.php$is_args$args;
-            }
+            include /var/lib/selfoss/.nginx.conf;
             location ~ \.php$ {
               fastcgi_pass unix:${config.services.phpfpm.pools.${config.services.selfoss.pool}.socket};
               include ${config.services.nginx.package}/conf/fastcgi.conf;
@@ -69,11 +57,11 @@ We will leave downloading and installing selfoss to Nix. selfoss will be loaded 
 
 stdenv.mkDerivation rec {
   pname = "selfoss";
-  version = "2.19-2691ca9";
+  version = "2.19-c2b3420";
 
   src = fetchurl {
     url = "https://dl.cloudsmith.io/public/fossar/selfoss-git/raw/names/selfoss.zip/versions/${version}/selfoss-${version}.zip";
-    sha256 = "0dnrq7yba177j2630yr60pjsmb33fz8n4s34cbs9wdak93dl625n";
+    sha256 = "lxw/7oRFMIr4l3a/qPjKbF+XOpvWKpNBYFQv38avEh4=";
   };
 
   nativeBuildInputs = [
@@ -111,12 +99,24 @@ let
     datadir = "/var/lib/selfoss";
     logger_destination = "file:php://stderr";
     logger_level = "DEBUG";
-    debug = 1; # extra logging info
-    base_url = "http://reader.example.org/";
+    debug = "1"; # extra logging info
+    base_url = "https://reader.example.org/";
     items_lifetime = "9999";
   };
 
   settingsEnv = lib.mapAttrs' (name: value: lib.nameValuePair "selfoss_${name}" value) settings;
+
+  # Modify the upstream nginx config to point to our mutable datadir.
+  nginxConf =
+    pkgs.runCommand
+      "selfoss.nginx.conf"
+      {
+        src = "${pkgs.selfoss}/.nginx.conf";
+      }
+      ''
+        substitute "$src" "$out" \
+          --replace 'try_files $uri /data/$uri;' 'root ${settings.datadir};'
+      '';
 in {
   networking.firewall.allowedTCPPorts = [
     80
@@ -131,19 +131,8 @@ in {
         "reader.example.org" = {
           root = pkgs.selfoss;
           extraConfig = ''
-            location ~* \ (gif|jpg|png) {
-              expires 30d;
-            }
-            location ~ ^/(favicons|thumbnails)/.*$ {
-              root ${settings.datadir};
-            }
-            location ~* ^/(data\/logs|data\/sqlite|config\.ini|\.ht) {
-              deny all;
-            }
-            location / {
-              index index.php;
-              try_files $uri /public/$uri /index.php$is_args$args;
-            }
+            include ${nginxConf};
+
             location ~ \.php$ {
               fastcgi_pass unix:${config.services.phpfpm.pools.reader.socket};
               include ${config.services.nginx.package}/conf/fastcgi.conf;
@@ -176,7 +165,7 @@ in {
 
           phpOptions = ''
             ; Set up $_ENV superglobal.
-            ; http://php.net/request-order
+            ; https://php.net/request-order
             variables_order = "EGPCS"
           '';
         };
