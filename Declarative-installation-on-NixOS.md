@@ -55,13 +55,13 @@ We will leave downloading and installing selfoss to Nix. selfoss will be loaded 
 , unzip
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "selfoss";
-  version = "2.19-c2b3420";
+  version = "2.20-2429274";
 
   src = fetchurl {
-    url = "https://dl.cloudsmith.io/public/fossar/selfoss-git/raw/names/selfoss.zip/versions/${version}/selfoss-${version}.zip";
-    sha256 = "lxw/7oRFMIr4l3a/qPjKbF+XOpvWKpNBYFQv38avEh4=";
+    url = "https://dl.cloudsmith.io/public/fossar/selfoss-git/raw/names/selfoss.zip/versions/${finalAttrs.version}/selfoss-${finalAttrs.version}.zip";
+    hash = "sha256-4/qxXL5RGW+h9swcxP1fwMQqkwu3lhPqT40MVgjJz5M=";
   };
 
   nativeBuildInputs = [
@@ -79,11 +79,11 @@ stdenv.mkDerivation rec {
   meta = {
     description = "Multipurpose RSS reader and aggregation web app";
     homepage = "https://selfoss.aditu.de";
-    license = lib.licenses.gpl3Plus;
+    license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [ jtojnar ];
     platforms = lib.platforms.all;
   };
-}
+})
 ```
 
 
