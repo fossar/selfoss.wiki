@@ -38,6 +38,8 @@ Visit our support [Forum](https://selfoss.aditu.de/forum) for further questions.
 
 ### Server Configuration
 
+* [[Caddy configuration]]
 * [[Lighttpd configuration]]
 * [[nginx and apache configuration]]
 * [[nginx configuration]]
+
