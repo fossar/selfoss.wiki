@@ -9,6 +9,14 @@ You might need to adjust:
 example.com {
     root * /var/www/selfoss
 
+    # Ensure these cannot be leaked.
+    @private path /config.ini /data/*
+    handle @private {
+        respond "Access denied" 403 {
+            close
+        }
+    }
+
     # Images for feeds
     @media path /favicons/* /thumbnails/*
     handle @media {
