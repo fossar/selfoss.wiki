@@ -1,4 +1,4 @@
-Here is an example of `Caddyfile` for running selfoss. Not sure this is the most idiomatic config, the main thing is making sure `/data/logs`, `/data/sqlite` and `/config.ini` are not accessible.
+Here is an example of `Caddyfile` for running selfoss. Not sure this is the most idiomatic config.
 
 You might need to adjust:
 - domain to run selfoss on: `example.com`
