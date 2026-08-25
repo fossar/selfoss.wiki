@@ -43,12 +43,11 @@ You can also choose a different database engine using `services.selfoss.database
 
 The module however installs selfoss into mutable `/var/lib/selfoss` which can potentially be exploited. Additionally, it runs a stable version of selfoss, but we might want to install development build to get the latest and greatest features.
 
-## Using nightly releases of selfoss with immutable root
+## Using nightly releases of selfoss
 
-We will leave downloading and installing selfoss to Nix. selfoss will be loaded from a read-only directory in Nix store so data will need to be written to a different location. We will use systemd for that.
-
-
+### Custom package
 ```nix
+# selfoss.nix
 { stdenv
 , fetchurl
 , lib
@@ -86,6 +85,37 @@ stdenv.mkDerivation (finalAttrs: {
 })
 ```
 
+```nixos
+# configuration.nix
+{
+  nixpkgs.overlays = [
+    (final: prev: {
+      # Let’s use latest development build selfoss instead of the stable version from Nixpkgs.
+      selfoss = prev.callPackage ./selfoss.nix { };
+    })
+  ];
+}
+```
+
+### Url & version overlay
+```nixos
+{
+  nixpkgs.overlays = [
+    (final: prev: {
+      selfoss = prev.selfoss.overrideAttrs (old: rec {
+        version = "2.20-e9de584";
+        src = pkgs.fetchurl {
+            url = "https://dl.cloudsmith.io/public/fossar/selfoss-git/raw/names/selfoss.zip/versions/${version}/selfoss-${version}.zip";
+            hash = "sha256-/MdLjFl+UX+VO7rudh3AzWh+Y8d5ZjLM6B6ZzLp/d+s=";
+          };
+        });
+      })
+
+  ];
+}
+```
+
+## With immutable root
 
 ```nix
 { config, lib, pkgs,  ... }:
