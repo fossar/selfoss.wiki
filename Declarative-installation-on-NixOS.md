@@ -2,6 +2,11 @@
 
 [NixOS](https://nixos.org/nixos/) contains a [module](https://github.com/NixOS/nixpkgs/blob/0107ee8c322e57cdb2ebcc1c9c4286ff7db53d5c/nixos/modules/services/web-apps/selfoss.nix) for installing selfoss as a PHP-FPM service.
 
+You can also choose a different database engine using `services.selfoss.database` option or specify any other settings in `services.selfoss.extraConfig`.
+
+The module however installs selfoss into mutable `/var/lib/selfoss` which can potentially be exploited. Additionally, it runs a stable version of selfoss, but we might want to install development build to get the latest and greatest features. See below for nightly & immutable options.
+
+### Nginx
 By default the module assumes a nginx server so we will need to set it up too.
 
 ```nix
@@ -39,9 +44,92 @@ By default the module assumes a nginx server so we will need to set it up too.
 }
 ```
 
-You can also choose a different database engine using `services.selfoss.database` option or specify any other settings in `services.selfoss.extraConfig`.
+### Caddy
+This leverages the built-in NixOS module and this wiki's Caddy configuration, changing the defaults to work for Caddy and NixOS respectively.
 
-The module however installs selfoss into mutable `/var/lib/selfoss` which can potentially be exploited. Additionally, it runs a stable version of selfoss, but we might want to install development build to get the latest and greatest features.
+```nixos
+{ config, lib, pkgs,  ... }:
+{
+  networking.firewall.allowedTCPPorts = [
+    80
+    443
+  ];
+
+  services.caddy = {
+    enable = true;
+    virtualHosts."selfoss.example.com".extraConfig = ''
+      root * /var/lib/selfoss
+
+      # Ensure these cannot be leaked.
+      @private path /config.ini /data/*
+      handle @private {
+          respond "Access denied" 403 {
+              close
+          }
+      }
+
+      # Images for feeds
+      @media path /favicons/* /thumbnails/*
+      handle @media {
+          rewrite * /data{path}
+          # Keep for a month, favicons might be updated.
+          header Cache-Control "max-age=2592000"
+          file_server
+      }
+
+      # Static assets for PWA support
+      @pwa_assets path /selfoss-sw-offline.js /selfoss.webmanifest
+      handle @pwa_assets {
+          rewrite * /public{path}
+          # Not doing cache busting.
+          header Cache-Control "no-cache"
+          file_server
+      }
+
+      # Static assets
+      @assets file /public{path}
+      handle @assets {
+          rewrite * /public{path}
+          header Cache-Control "public, max-age=31536000, immutable"
+          file_server
+      }
+
+      # User customization
+      @user_assets path /user.js /user.css
+      handle @user_assets {
+          # We bust cache using query string parameter.
+          header Cache-Control "max-age=31536000, immutable"
+          file_server
+      }
+
+      handle {
+          try_files /index.php
+          header Cache-Control "no-cache"
+          php_fastcgi unix/${config.services.phpfpm.pools.${config.services.selfoss.pool}.socket}
+      }
+    '';
+  };
+
+  services.phpfpm.pools.selfoss_pool = {
+    user = lib.mkForce "caddy";
+    settings = {
+      "listen.owner" = lib.mkForce "caddy";
+      "listen.group" = lib.mkForce "root";
+    };
+
+    phpOptions = ''
+      ; Set up $_ENV superglobal.
+      ; https://php.net/request-order
+      variables_order = "EGPCS"
+    '';
+  };
+      
+  services.selfoss = {
+    enable = true;
+    user = "caddy";
+  };
+}
+```
 
 ## Using nightly releases of selfoss
 
