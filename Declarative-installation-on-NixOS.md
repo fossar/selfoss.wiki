@@ -116,6 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
 ```
 
 ## With immutable root
+We will leave downloading and installing selfoss to Nix. selfoss will be loaded from a read-only directory in Nix store so data will need to be written to a different location. We will use systemd for that.
 
 ```nix
 { config, lib, pkgs,  ... }:
